@@ -2,9 +2,12 @@ from pathlib import Path
 
 from build_members import generate_member_cards
 from fetch_blog import generate_posts
+from fetch_events import generate_events
 
 SURVEY_URL = "https://docs.google.com/forms/d/e/1FAIpQLScYEzWYeCqMnkFBNuHOpjK7rogCQbPO28BId0SM1NS0_qbBkA/viewform?usp=header"
 CALENDAR_URL = "https://calendar.google.com/calendar/embed?src=against.disempowerment%40gmail.com"
+CALENDAR_FEED = "https://calendar.google.com/calendar/ical/against.disempowerment%40gmail.com/public/basic.ics"
+EVENT_DEPTH = 5
 BLOG_URL = "https://merrickhua.substack.com" # TEMP
 BLOG_DEPTH = 5
 
@@ -14,6 +17,7 @@ slots = {
     "CALENDAR_URL": CALENDAR_URL,
     "BLOG_URL": BLOG_URL,
     "<!-- MEMBER SLOT -->": generate_member_cards(),
+    "<!-- EVENT SLOT -->": generate_events(CALENDAR_FEED, EVENT_DEPTH),
     "<!-- BLOG SLOT -->": generate_posts(f"{BLOG_URL}/feed", BLOG_DEPTH),
 }
 

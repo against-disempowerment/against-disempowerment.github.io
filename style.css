@@ -27,19 +27,33 @@ h2 {
   font-size: 1.15rem;
 }
 
+a {
+  color: var(--ink);
+  text-decoration: underline 1px var(--rule);
+  text-underline-offset: 0.15em;
+}
+
+header a,
+nav a,
+h2 a,
+#blog a,
+#events a {
+  text-decoration: none;
+}
+a:hover {
+  text-decoration: underline 1px var(--ink);
+}
+
 
 /* BANNER */
 header {
+  padding: 2rem 0 1.5rem;
   text-align: center;
 }
 header h1 {
-  margin: 1.5rem 0 0;
+  margin: 0;
   font-size: 3rem;
   line-height: 1.1;
-}
-header a {
-  color: var(--ink);
-  text-decoration: none;
 }
 
 /* MENU BAR */
@@ -73,11 +87,6 @@ footer {
   padding: 0 1.5rem;
   border-left: 1px solid var(--rule);
   border-right: 1px solid var(--rule);
-}
-iframe {
-  width: 100%;
-  height: 500px;
-  border: 0;
 }
 
 

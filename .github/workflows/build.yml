@@ -26,6 +26,7 @@ jobs:
       - uses: actions/setup-python@v7
         with:
           python-version: "3.13"
+      - run: pip install -r builders/requirements.txt
       - run: python builders/build.py
       - run: mkdir _site && cp -r index.html style.css members _site/
       - uses: actions/upload-pages-artifact@v5

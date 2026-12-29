@@ -41,6 +41,6 @@ def generate_posts(feed_url, blog_depth):
 
     post_blocks = []
     for title, link, date in posts[:blog_depth]:
-        f"""<p><a href="{escape(link)}"><b>{escape(title)}</b></a><br>\n
-        <small>{date:%B %-d, %Y}</small></p>"""
+        post_blocks.append(f"""<p><a href="{escape(link)}"><b>{escape(title)}</b></a><br>
+        <small>{date:%B %-d, %Y}</small></p>""")
     return "\n".join(post_blocks)
