@@ -5,15 +5,16 @@ from fetch_blog import generate_posts
 
 SURVEY_URL = "https://docs.google.com/forms/d/e/1FAIpQLScYEzWYeCqMnkFBNuHOpjK7rogCQbPO28BId0SM1NS0_qbBkA/viewform?usp=header"
 CALENDAR_URL = "https://calendar.google.com/calendar/embed?src=against.disempowerment%40gmail.com"
-BLOG_URL = "https://againstdisempowerment.substack.com/feed"
+BLOG_URL = "https://merrickhua.substack.com" # TEMP
 BLOG_DEPTH = 5
 
 page = Path("builders/template.html").read_text(encoding="utf-8")
 slots = {
     "SURVEY_URL": SURVEY_URL,
     "CALENDAR_URL": CALENDAR_URL,
+    "BLOG_URL": BLOG_URL,
     "<!-- MEMBER SLOT -->": generate_member_cards(),
-    "<!-- BLOG SLOT -->": generate_posts(BLOG_URL, BLOG_DEPTH),
+    "<!-- BLOG SLOT -->": generate_posts(f"{BLOG_URL}/feed", BLOG_DEPTH),
 }
 
 for slot, content in slots.items():
