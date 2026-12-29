@@ -1,3 +1,4 @@
+from hashlib import sha256
 from pathlib import Path
 
 from build_members import generate_member_cards
@@ -13,6 +14,7 @@ BLOG_DEPTH = 5
 
 page = Path("builders/template.html").read_text(encoding="utf-8")
 slots = {
+    "STYLE_VERSION": sha256(Path("style.css").read_bytes()).hexdigest()[:8],
     "SURVEY_URL": SURVEY_URL,
     "CALENDAR_URL": CALENDAR_URL,
     "BLOG_URL": BLOG_URL,
